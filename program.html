@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A program for Coach Björn</title>
+<meta name="description" content="Elite rest training. A parody of fitness apps, for iPhone and iPad.">
+<meta property="og:title" content="A program for Coach Björn">
+<meta property="og:description" content="Somebody thinks you move too much.">
+<meta property="og:image" content="https://talarna-arkader.github.io/coach-bjorn/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6855066661">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="top"><a class="home" href="./">Coach Björn</a></header>
+<h1 id="name">A program for you</h1>
+<p id="about">Somebody thinks you move too much and has sent you a program. Open it on an iPhone or iPad with Coach Björn.</p>
+<p><a class="button" id="open" href="https://apps.apple.com/app/id6855066661">Open in Coach Björn</a></p>
+<p>Do not have the app? <a href="https://apps.apple.com/app/id6855066661">Get it in the App Store</a>, free, then come back to this link.</p>
+<p class="date">The program is in the link itself. It is not stored here and we do not see it.</p>
+<footer>Coach Björn · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></footer>
+</main>
+<script>
+(function () {
+  function show() {
+    var code = location.hash.slice(1);
+    if (!/^[A-Za-z0-9_-]{8,8000}$/.test(code)) return;
+    document.getElementById("open").href = "coachbjorn://program/" + code;
+    try {
+      var raw = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+      var bytes = Uint8Array.from(raw, function (c) { return c.charCodeAt(0); });
+      var parts = new TextDecoder("utf-8", { fatal: true }).decode(bytes).split("\n");
+      // Shown as plain text, never as markup: the name was typed by whoever made the program.
+      if (parts.length >= 4 && parts[2].trim()) document.getElementById("name").textContent = parts[2].slice(0, 60);
+    } catch (e) { /* An unreadable name changes nothing. The app decides what the code is worth. */ }
+  }
+  show();
+  addEventListener("hashchange", show);
+})();
+</script>
+</body>
+</html>
